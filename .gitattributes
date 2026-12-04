@@ -1,0 +1,7 @@
+# Keep shell scripts LF-only so they run under Linux/WSL
+*.sh text eol=lf
+run text eol=lf
+
+# Binary documents
+*.docx binary
+*.pdf binary

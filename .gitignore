@@ -1,0 +1,34 @@
+# Local scratch tests (kept out of version control)
+tests/
+
+# Phase documents: keep only the complete report tracked
+docs/*.docx
+!docs/Complete Compiler Documentation.docx
+
+# Build outputs and generated artifacts
+build/
+
+# Flex / Bison generated files (if generated outside build/)
+lex.yy.c
+parser.tab.c
+parser.tab.h
+
+# Compiled objects and executables
+*.o
+*.obj
+*.exe
+*.out
+
+# Generated assembly / IR / TAC
+*.s
+*.ll
+*.tac
+
+# Logs
+*.log
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

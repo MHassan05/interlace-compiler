@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"
+
+# Run an Interlace source file: ./run myprogram.il [input.txt]
+if [ $# -lt 1 ] || [ $# -gt 2 ] || [ ! -f "$1" ]; then
+  echo "Usage: ./run program.il [input.txt]" >&2
+  exit 1
+fi
+if [ $# -eq 2 ] && [ ! -f "$2" ]; then
+  echo "Input file not found: $2" >&2
+  exit 1
+fi
+
+mkdir -p build
+bash phases.sh 7 "$1" > build/compiler.log
+
+if [ $# -eq 2 ]; then
+  ./build/target_simulator build/interlace.target < "$2" > build/phase7_simulated_output.txt
+  ./build/interlace.final < "$2" > build/phase7_llvm_output.txt
+  diff -u build/phase7_simulated_output.txt build/phase7_llvm_output.txt
+  cat build/phase7_llvm_output.txt
+else
+  ./build/interlace.final
+fi
