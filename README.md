@@ -188,3 +188,8 @@ This project is licensed under the MIT License. See [LICENSE](LICENSE) for detai
 
 - The target machine is a teaching model with four registers; the reported instruction cost is a comparison metric, not a claim of optimal code generation.
 - This project was developed for the CS4031 Compiler Construction semester project.
+
+## Contributors
+
+- [Hamza-s2004](https://github.com/Hamza-s2004)
+- [znlaig](https://github.com/znlaig)
